@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "rows": 24,
+  "synthetic_images": [
+    "piecewise",
+    "ramp_step"
+  ],
+  "bsds_test_images": [
+    "140088",
+    "15011",
+    "208078",
+    "230098",
+    "43051",
+    "48017"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "selection_seed": 20261208,
+  "validation": [
+    "126007.jpg",
+    "157055.jpg",
+    "291000.jpg"
+  ],
+  "test": [
+    "140088.jpg",
+    "15011.jpg",
+    "208078.jpg",
+    "230098.jpg",
+    "43051.jpg",
+    "48017.jpg"
+  ],
+  "synthetic": [
+    "piecewise",
+    "ramp_step"
+  ],
+  "mechanism_subset": [
+    "piecewise",
+    "140088",
+    "208078",
+    "43051"
+  ],
+  "mechanism_rationale": {
+    "piecewise": "controlled sharp edges and constant regions",
+    "140088": "strong architectural and boat edges",
+    "208078": "dense natural texture",
+    "43051": "smooth background with a clear object boundary"
+  }
+}

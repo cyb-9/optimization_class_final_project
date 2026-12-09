@@ -1,0 +1,20 @@
+__pycache__/
+# *.py[cod]
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
+# data/raw/*
+# !data/raw/validation/
+# !data/raw/test/
+# data/raw/validation/*
+# !data/raw/validation/.gitkeep
+# data/raw/test/*
+# !data/raw/test/.gitkeep
+# data/processed/*
+# !data/processed/.gitkeep
+# results/dev/*
+# !results/dev/.gitkeep
+# results/final/*
+# !results/final/.gitkeep
+

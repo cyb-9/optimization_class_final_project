@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "selection_rule": "highest mean validation PSNR among fully converged candidates; SSIM tie-break",
+  "validation_images": [
+    "126007",
+    "157055",
+    "291000"
+  ],
+  "synthetic_images_used": false,
+  "selected": {
+    "0.06": {
+      "convex_tv": {
+        "params": {
+          "lambda_c": 0.02,
+          "delta": 0.001
+        },
+        "mean_psnr": 27.131920233760525,
+        "mean_ssim": 0.8688639767125195,
+        "convergence_rate": 1.0,
+        "mean_seconds": 0.0768610667437315
+      },
+      "log_gradient": {
+        "params": {
+          "lambda_n": 0.001,
+          "epsilon": 0.04
+        },
+        "mean_psnr": 26.664319843467172,
+        "mean_ssim": 0.8615981143321179,
+        "convergence_rate": 1.0,
+        "mean_seconds": 0.00949539989233017
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seed": 20261208,
+  "output_dir": "results/dev",
+  "data_split_file": "configs/data_split.json",
+  "image_size": 24,
+  "validation_data_dir": "data/raw/validation",
+  "test_data_dir": "data/raw/test",
+  "noise_sigmas": [0.06],
+  "mechanism_sigmas": [0.06],
+  "model_parameters": {
+    "lambda_c": 0.04,
+    "delta": 0.001,
+    "lambda_n": 0.001,
+    "epsilon": 0.04
+  },
+  "parameter_grid": {
+    "lambda_c": [0.02, 0.04],
+    "lambda_n": [0.0005, 0.001],
+    "epsilon": [0.04]
+  },
+  "parameter_tuning_repeats": 1,
+  "max_validation_images": 1,
+  "solver": {
+    "max_iter": 600,
+    "grad_tol": 0.0001,
+    "alpha0": 1.0,
+    "rho": 0.5,
+    "c1": 0.0001,
+    "max_backtracks": 40,
+    "history_every": 1
+  },
+  "continuation": {
+    "t_schedule": [0.0, 0.25, 0.5, 0.75, 1.0]
+  }
+}
+

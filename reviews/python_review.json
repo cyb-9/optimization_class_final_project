@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "question_id": "nonconvex_edge_preserving_denoising",
+  "language": "python",
+  "reviewed_files": [
+    "src/operators.py",
+    "src/models.py",
+    "src/solvers.py",
+    "src/continuation.py",
+    "src/data.py",
+    "src/metrics.py",
+    "experiments/check_derivatives.py",
+    "experiments/tune_parameters.py",
+    "experiments/run_smoke.py",
+    "experiments/exp_a_models.py",
+    "experiments/exp_b_initialization.py",
+    "experiments/exp_c_continuation.py",
+    "experiments/run_final.py",
+    "configs/data_split.json",
+    "configs/smoke.json",
+    "configs/final_experiment.json"
+  ],
+  "decision_id": "user_scope_confirmation_2026-12-08",
+  "checks": {
+    "syntax": {
+      "status": "PASS",
+      "evidence": [
+        "Python compileall completed for src, experiments, and tests.",
+        "Three unittest cases passed under Python 3.10.11."
+      ]
+    },
+    "input_contract": {
+      "status": "PASS",
+      "evidence": [
+        "Validation and test directories are separated in configuration and experiment scripts.",
+        "Parameter tuning loaded exactly three configured BSDS validation images and explicitly used zero synthetic images.",
+        "Experiment A loaded two synthetic images plus all six configured BSDS test images; experiments B/C loaded one synthetic and three fixed representative test images.",
+        "Images are converted to grayscale [0,1]; Gaussian noise is added without clipping.",
+        "Raw image files are read only and never overwritten."
+      ]
+    },
+    "method_alignment": {
+      "status": "PASS",
+      "evidence": [
+        "Implemented approved smooth-TV baseline and log-gradient nonconvex main model.",
+        "N-direct, N-warm, and N-cont all end at the same fixed nonconvex objective.",
+        "Finite-difference checks reached best relative errors below 8e-10 for gradients and Hessian-vector products."
+      ]
+    },
+    "reproducibility": {
+      "status": "PASS",
+      "evidence": [
+        "Fixed base seed 20261208 and deterministic per-instance seed construction are recorded.",
+        "Configuration, dependency constraints, environment versions, fixed data_split.json, and per-instance seeds are recorded.",
+        "Smoke run completed with no warnings after the final code changes."
+      ]
+    },
+    "output_contract": {
+      "status": "PASS",
+      "evidence": [
+        "Derivative diagnostics, parameter-selection table, A/B/C development tables, figures, arrays, and run_summary.json exist.",
+        "The one-command formal runner records stage return codes and stops on the first failed stage.",
+        "Optimization status and gradient norm are saved separately from PSNR and SSIM.",
+        "Continuation stage output includes both each stage's objective and the common final F_N evaluated at each stage solution."
+      ]
+    },
+    "numerical_stability": {
+      "status": "PASS",
+      "evidence": [
+        "Armijo search rejects non-descent directions and non-finite trials.",
+        "All smoke and A/B/C development runs reached the configured gradient stopping threshold."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "message": "The full 128x128 formal workflow has not been executed during this review. The tuning output is now consumed automatically before A/B/C, and the reviewed regression run used the 24x24 development configuration."
+    },
+    {
+      "severity": "INFO",
+      "message": "The dense modified-Newton implementation is intentionally restricted to small-image diagnostics and is not part of the 128x128 full factorial run."
+    }
+  ],
+  "verdict": "PASSED",
+  "reviewed_at": "2026-12-08T14:07:37+08:00"
+}

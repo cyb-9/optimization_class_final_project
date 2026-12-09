@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "seed": 20261208,
+  "image_size": 24,
+  "noise_sigma": 0.06,
+  "methods": [
+    "smooth_tv",
+    "log_gradient"
+  ],
+  "strategies": [
+    "N-direct",
+    "N-warm",
+    "N-cont"
+  ],
+  "metrics_file": "results/dev/tables/smoke_metrics.csv",
+  "figure_files": [
+    "results/dev/figures/smoke_reconstructions.png",
+    "results/dev/figures/smoke_edge_profiles.png"
+  ],
+  "warnings": [],
+  "elapsed_seconds": 3.664975999854505,
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "adjoint_relative_error": 1.2775198147403422e-15,
+  "best_gradient_relative_error": {
+    "smooth_tv": 7.450742800507726e-11,
+    "log_gradient": 6.834421917290001e-12
+  },
+  "best_hvp_relative_error": {
+    "smooth_tv": 4.576195983573342e-10,
+    "log_gradient": 3.765876394121057e-10
+  },
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3"
+  }
+}

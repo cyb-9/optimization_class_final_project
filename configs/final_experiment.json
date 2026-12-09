@@ -1,0 +1,43 @@
+{
+  "seed": 20261208,
+  "output_dir": "results/final",
+  "data_split_file": "configs/data_split.json",
+  "selected_parameters_file": "results/final/raw/selected_parameters.json",
+  "image_size": 128,
+  "validation_data_dir": "data/raw/validation",
+  "test_data_dir": "data/raw/test",
+  "noise_sigmas": [0.03, 0.06, 0.10],
+  "mechanism_sigmas": [0.06],
+  "repeats": 3,
+  "parameter_tuning_repeats": 1,
+  "include_synthetic": true,
+  "model_parameters": {
+    "lambda_c": 0.04,
+    "delta": 0.001,
+    "lambda_n": 0.001,
+    "epsilon": 0.04
+  },
+  "model_parameters_by_sigma": {
+    "0.03": {"lambda_c": 0.02, "delta": 0.001, "lambda_n": 0.0005, "epsilon": 0.02},
+    "0.06": {"lambda_c": 0.04, "delta": 0.001, "lambda_n": 0.001, "epsilon": 0.04},
+    "0.10": {"lambda_c": 0.08, "delta": 0.001, "lambda_n": 0.002, "epsilon": 0.08}
+  },
+  "parameter_grid": {
+    "lambda_c": [0.005, 0.01, 0.02, 0.04, 0.08, 0.16],
+    "lambda_n": [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005],
+    "epsilon": [0.02, 0.04, 0.08]
+  },
+  "solver": {
+    "max_iter": 3000,
+    "grad_tol": 0.00001,
+    "alpha0": 1.0,
+    "rho": 0.5,
+    "c1": 0.0001,
+    "max_backtracks": 40,
+    "history_every": 10
+  },
+  "continuation": {
+    "t_schedule": [0.0, 0.25, 0.5, 0.75, 1.0]
+  }
+}
+
